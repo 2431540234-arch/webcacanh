@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thanh toán</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+
+<style>
+
+:root{
+    --primary-green:#2e7d32;
+    --dark-green:#1b4332;
+    --light-green:#4caf50;
+    --border:#e5e7eb;
+    --text-gray:#6b7280;
+    --footer-dark:#0f2f1f;
+    --footer-green:#1e5f2c;
+    }
+
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',Tahoma;
+    }
+
+    body{
+    background:#f9fafb;
+    color:#333;
+    }
+
+    .container{
+    max-width:1200px;
+    margin:auto;
+    padding:0 20px;
+    }
+
+    /* ================= HEADER ================= */
+
+    .header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:80px;
+    background:white;
+    border-bottom:1px solid var(--border);
+    }
+
+    .logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:24px;
+    font-weight:bold;
+    color:var(--dark-green);
+    }
+
+    .logo-circle{
+    width:50px;
+    height:50px;
+    background:var(--dark-green);
+    border-radius:50%;
+    }
+
+    .search-box{
+    flex:1;
+    margin:0 40px;
+    position:relative;
+    }
+
+    .search-box input{
+    width:100%;
+    padding:12px 40px;
+    border-radius:30px;
+    border:1px solid var(--border);
+    }
+
+    .search-box i{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:gray;
+    }
+
+    .contact-info{
+    display:flex;
+    flex-direction:column;
+    font-size:14px;
+    color:#555;
+    margin-right:25px;
+    }
+
+    .contact-info .row{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    }
+
+    .header-actions{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    }
+
+
+
+    .cart-icon{
+    font-size:20px;
+    color:var(--dark-green);
+    cursor:pointer;
+    }
+
+    .btn-buy{
+    display:inline-block;
+    background:var(--dark-green);
+    color:white;
+    padding:12px 30px;
+    border-radius:6px;
+    font-weight:bold;
+    font-size:15px;
+    }
+
+
+    /* ICON 3 GẠCH */
+
+    .menu-toggle{
+    position:relative;
+    font-size:16px;
+    cursor:pointer;
+    color:var(--dark-green);
+    }
+
+    /* DROPDOWN */
+
+    .menu-dropdown{
+    position:absolute;
+    top:40px;
+    right:0;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:8px;
+    width:180px;
+    display:none;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    overflow:hidden;
+    z-index:100;
+    }
+
+    .menu-dropdown a{
+    display:block;
+    padding:10px;
+    text-decoration:none;
+    color:#333;
+    }
+
+    .menu-dropdown a:hover{
+    background:#f3f4f6;
+    }
+
+    /* hover hiện menu */
+
+    .menu-toggle:hover .menu-dropdown{
+    display:block;
+    }
+
+
+    /* ================= BANNER ================= */
+
+    .banner{
+    background-color:var(--light-green);
+    padding:60px 0;
+    color:var(--dark-green);
+    }
+
+    .banner-content h1{
+    font-size:36px;
+    font-weight:700;
+    margin-bottom:12px;
+    }
+
+    .banner-content p{
+    font-size:16px;
+    margin-bottom:25px;
+    color:#ffffff;
+    }
+
+    .btn-buy{
+    display:inline-block;
+    background-color:var(--dark-green);
+    color:white;
+    padding:12px 30px;
+    border-radius:6px;
+    font-weight:bold;
+    font-size:15px;
+    }
+
+    .footer-banner{
+        flex:2;
+        background:#4CAF50;
+        color:#fff;
+        padding:30px;
+        border-radius:8px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        text-align:center;
+    }
+/* CHECKOUT */
+
+.checkout{
+display:grid;
+grid-template-columns:1.3fr 1fr;
+gap:30px;
+margin-top:40px;
+}
+
+/* FORM */
+
+.checkout-form{
+background:white;
+padding:25px;
+border-radius:10px;
+border:1px solid var(--border);
+}
+
+.checkout-form h2{
+margin-bottom:15px;
+}
+
+.form-group{
+margin-bottom:12px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+width:100%;
+padding:10px;
+border-radius:6px;
+border:1px solid var(--border);
+}
+
+textarea{
+height:80px;
+}
+
+/* VOUCHER */
+
+.voucher-list{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:10px;
+}
+
+.voucher-card{
+border:2px dashed #2e7d32;
+padding:10px 15px;
+border-radius:6px;
+cursor:pointer;
+background:#f3fff4;
+transition:0.2s;
+}
+
+.voucher-card:hover{
+background:#e8ffe9;
+transform:scale(1.05);
+}
+
+/* CART */
+
+.cart-box{
+background:white;
+padding:25px;
+border-radius:10px;
+border:1px solid var(--border);
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+}
+
+.cart-product{
+display:flex;
+gap:10px;
+align-items:center;
+}
+
+.cart-product img{
+width:50px;
+height:50px;
+border-radius:6px;
+}
+
+.qty{
+display:flex;
+align-items:center;
+gap:5px;
+}
+
+.qty button{
+width:25px;
+height:25px;
+border:none;
+background:#eee;
+cursor:pointer;
+}
+
+.summary{
+border-top:1px solid var(--border);
+padding-top:15px;
+margin-top:15px;
+}
+
+.summary p{
+display:flex;
+justify-content:space-between;
+margin-bottom:6px;
+}
+
+.total{
+font-size:20px;
+color:#ef4444;
+font-weight:bold;
+}
+
+.checkout-btn{
+margin-top:15px;
+width:100%;
+background:var(--dark-green);
+color:white;
+border:none;
+padding:12px;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+.bank-box{
+background:#f4f4f4;
+padding:15px;
+border-radius:6px;
+margin-top:10px;
+}
+
+/* FOOTER */
+
+.footer-top{
+    background:#1e5f2c;
+    color:#fff;
+    padding:10px 0;
+    font-size:14px;
+    }
+
+    .main-footer{
+    background:#4CAF50;
+    color:#fff;
+    padding:60px 0 20px;
+    font-size:14px;
+    }
+    .content-right{
+        flex:1;
+        display:flex;
+        flex-direction:column;
+        gap:30px;
+
+        max-height:calc(100vh - 140px);
+        overflow-y:auto;
+    }
+
+    .footer-ads{
+        flex:1;
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        grid-template-rows:1fr 1fr;
+        gap:15px;
+    }
+
+    .ad-card{
+        background:#fff;
+        color:#333;
+        padding:15px;
+        border-radius:8px;
+        box-shadow:0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .footer-row{
+        display:flex;
+        gap:20px;
+        align-items:stretch;
+    }
+
+    .footer-bottom{
+        margin-top:30px;
+        border-top:1px solid rgba(255,255,255,0.2);
+        padding-top:20px;
+
+        display:flex;
+        justify-content:space-between; /* ⭐ trái - phải */
+        align-items:center;
+
+        color:#fff;
+    }
+    .ad-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2) !important;
+    }
+</style>
+</head>
+
+<body>
+
+<header class="header container">
+
+    <div class="logo">
+    <div class="logo-circle"></div>
+    NEXTGEN GUPPIES
+    </div>
+
+    <form action="/product/search" method="get" class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" name="keyword" placeholder="Tìm kiếm sản phẩm, danh mục...">
+    </form>
+
+    <div class="contact-info">
+    <div class="row">
+    <i class="fas fa-phone"></i>
+    <span th:text="${hotline}">0900000000</span>
+    </div>
+    <div class="row">
+    <i class="fas fa-map-marker-alt"></i>
+    <span th:text="${address}">TP HCM</span>
+    </div>
+    </div>
+
+    <div class="header-actions">
+        <a th:href="@{/cart}" class="cart-link" style="text-decoration: none; color: inherit;">
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" style=" color: white; border-radius: 50%; padding: 2px 6px; font-size: 10px; position: absolute; top: -5px; right: -10px;">0</span>
+            </div>
+        </a>
+        
+        <div class="menu-toggle">
+        <i class="fas fa-bars"></i> <div class="menu-dropdown">
+            <a th:href="@{/profile}">Trang cá nhân</a>
+        <a href="/logout" onclick="return confirmLogout(event)">Đăng xuất</a>
+        </div>
+    </div>
+    </div>
+
+    </header>
+
+
+    <section class="banner">
+
+    <div class="container banner-content"
+    style="display:flex;justify-content:space-between;align-items:center;gap:40px;">
+
+    <div class="banner-text">
+    <h1>Thiết bị Cá cảnh cao cấp</h1>
+    <p>Nâng tầm hồ cá của bạn với sản phẩm chất lượng chuẩn Aquascape</p>
+    <a th:href="@{/products}" href="#" class="btn-buy">Mua ngay</a>
+    </div>
+
+
+    <div class="sale-products" id="saleContainer"
+        style="display:flex;gap:20px;">
+    </div>
+    </div>
+
+    </section>
+
+<main class="container">
+    <form th:action="@{/checkout/process}" method="post">
+        <div class="checkout" style="display: grid; grid-template-columns: 1fr 400px; gap: 30px; margin-top: 30px;">
+            
+            <div class="checkout-form" th:object="${user}">
+                <h2 style="margin-bottom: 20px; color: var(--dark-green);">Thông tin giao hàng</h2>
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="text" placeholder="Họ và tên người nhận" th:value="*{name}" name="receiverName" 
+                           style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="text" placeholder="Số điện thoại" th:value="*{phone}" name="phone"
+                           style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="email" placeholder="Email" th:value="*{email}" readonly
+                           style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; background: #f5f5f5;">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="text" placeholder="Địa chỉ nhận hàng chi tiết" 
+                           th:value="${user.addresses != null && !user.addresses.isEmpty() ? user.addresses[0].address : ''}" 
+                           name="address" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <textarea placeholder="Ghi chú đơn hàng (ví dụ: giao giờ hành chính)" name="note"
+                              style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; height: 100px;"></textarea>
+                </div>
+
+                <h3 style="margin: 20px 0 10px;">Voucher của shop</h3>
+                <div class="voucher-list" style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px;">
+                    <div th:each="promo : ${promotions}" class="voucher-card" 
+                         th:onclick="|selectVoucher('${promo.title}', ${promo.discount_percent})|"
+                         style="min-width: 150px; padding: 10px; border: 1px dashed var(--primary-green); background: #f0f9f0; cursor: pointer; border-radius: 6px;">
+                        <b th:text="${promo.title}" style="color: var(--dark-green);">CODE</b><br>
+                        <span style="font-size: 13px;">Giảm [[${promo.discount_percent}]]%</span>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top:20px">
+                    <label style="font-weight: bold; display: block; margin-bottom: 8px;">Phương thức thanh toán:</label>
+                    <select id="paymentMethod" name="paymentMethod" onchange="togglePaymentDisplay()" 
+                            style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;">
+                        <option value="COD">Thanh toán khi nhận hàng (COD)</option>
+                        <option value="BANK">Chuyển khoản ngân hàng (VietQR)</option>
+                    </select>
+                </div>
+
+                <div id="bankBox" style="display:none; margin-top: 20px; padding: 20px; border: 1px solid #e5e7eb; border-radius: 8px; background: #fff;">
+                    <h3 style="font-size: 16px; margin-bottom: 15px;">Quét mã QR để thanh toán</h3>
+                    <div style="text-align: center;">
+                        <div id="qrContainer">
+                            <img id="qrImg" src="" alt="Mã QR Thanh toán" 
+                                 style="width: 250px; border: 8px solid #f8f8f8; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                            <p style="margin-top: 10px; font-size: 14px; font-weight: bold; color: #333;">
+                                Số tiền: <span id="qrAmountDisplay" style="color: #ee4d2d;"></span>
+                            </p>
+                            <p style="font-size: 12px; color: #666;">Nội dung: <span id="qrMemoDisplay" style="font-weight: 600;"></span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-box" style="background: white; padding: 20px; border-radius: 10px; border: 1px solid #eee; height: fit-content;">
+                <h2 style="margin-bottom: 20px;">Đơn hàng của bạn</h2>
+                
+                <div style="max-height: 400px; overflow-y: auto;">
+                    <div th:each="item : ${cartItems}" class="cart-item" 
+                         style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #fafafa;">
+                        <div class="cart-product" style="display: flex; align-items: center; gap: 10px;">
+                            <img th:src="${item.product.productImages != null && !item.product.productImages.isEmpty()} ? @{'/images/' + ${item.product.productImages[0].image_url}} : @{/images/default.jpg}" 
+                                 style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
+                            <div>
+                                <div th:text="${item.product.name}" style="font-size: 14px; font-weight: 500;">Tên cá</div>
+                                <div style="font-size: 12px; color: #888;">x[[${item.quantity}]]</div>
+                            </div>
+                        </div>
+                        <span th:text="${#numbers.formatDecimal(item.product.price * item.quantity, 0, 'COMMA', 0, 'POINT') + ' ₫'}" 
+                              style="font-weight: 600; color: #333;"></span>
+                    </div>
+                </div>
+
+                <div class="summary" style="margin-top: 20px; border-top: 2px solid #f5f5f5; padding-top: 20px;">
+                    <p style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span>Tạm tính:</span>
+                        <b id="subtotalText" th:text="${#numbers.formatDecimal(totalCartPrice, 0, 'COMMA', 0, 'POINT') + ' ₫'}"></b>
+                    </p>
+                    <p style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span>Phí vận chuyển:</span>
+                        <b id="shippingFeeText">30,000 ₫</b>
+                    </p>
+                    <p style="display: flex; justify-content: space-between; margin-bottom: 10px; color: #ee4d2d;">
+                        <span>Giảm giá:</span>
+                        <span id="discountValue">- 0 ₫</span>
+                    </p>
+                    <p style="display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 18px; font-weight: bold;">
+                        <span>Tổng cộng:</span>
+                        <span id="finalTotalDisplay" style="color: var(--primary-green);" 
+                              th:text="${#numbers.formatDecimal(totalCartPrice + 30000, 0, 'COMMA', 0, 'POINT') + ' ₫'}"></span>
+                    </p>
+
+                    <button type="submit" class="checkout-btn" 
+                            style="width: 100%; padding: 15px; background: var(--dark-green); color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px;">
+                        XÁC NHẬN ĐẶT HÀNG
+                    </button>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" id="appliedVoucher" name="voucherCode">
+<input type="hidden" id="discountAmount" name="discountAmount" value="0">
+    </form>
+</main>
+<div class="footer-top">
+<div class="container">
+ © 2026 NEXTGEN GUPPIES - Thiết bị cá cảnh cao cấp
+</div>
+</div>
+
+<footer class="main-footer">
+        <div class="container">
+        <div class="footer-row" style="display: flex; gap: 30px; align-items: stretch; justify-content: center;">
+                
+                <div class="footer-banner" style="flex: 1.5; background:rgba(0,0,0,0.1); color: #fff; padding: 30px; border-radius: 8px; text-align: center; display: flex; align-items: center; justify-content: center;">
+                    <span th:text="${footerBannerText}" style="font-weight: 500; line-height: 1.5;">
+                        🔥 Khuyến mãi lớn - Giảm giá đến 50% cho tất cả sản phẩm tuần này!
+                    </span>
+                </div>
+
+                
+            </div>
+
+            <div class="footer-bottom" style="margin-top:30px; border-top:1px solid rgba(255,255,255,0.2); padding-top:20px; display:flex; justify-content:space-between; color:#fff;">
+                <div>© 2026 NEXTGEN GUPPIES. All Rights Reserved.</div>
+                <div>Thiết kế bởi Nhóm 10</div>
+            </div>
+        </div>
+    </footer>
+    <script th:inline="javascript">
+    // ==========================================================
+    // 1. DỮ LIỆU BANNER
+    // ==========================================================
+    
+
+    // ==========================================================
+    // 2. LOGIC THANH TOÁN
+    // ==========================================================
+    const originalSubtotal = /*[[${totalCartPrice}]]*/ 0;
+    const shippingFee = 30000;
+    const userId = /*[[${user?.id}]]*/ 0;
+    let currentDiscount = 0;
+
+    const MY_BANK = {
+        BANK_ID: "MB",
+        ACCOUNT_NO: "123456789",
+        ACCOUNT_NAME: "NGUYEN VAN A"
+    };
+
+    function togglePaymentDisplay() {
+        const methodElem = document.getElementById("paymentMethod");
+        const bankBox = document.getElementById("bankBox");
+        if (methodElem && methodElem.value === "BANK") {
+            if (bankBox) bankBox.style.display = "block";
+            updateQRCode();
+        } else {
+            if (bankBox) bankBox.style.display = "none";
+        }
+    }
+
+    function selectVoucher(code, percent) {
+        currentDiscount = (originalSubtotal * percent) / 100;
+        const finalTotal = originalSubtotal + shippingFee - currentDiscount;
+        
+        const discVal = document.getElementById("discountValue");
+        const finalDisp = document.getElementById("finalTotalDisplay");
+        
+        if (discVal) discVal.innerText = "- " + formatter.format(currentDiscount) + " ₫";
+        if (finalDisp) finalDisp.innerText = formatter.format(finalTotal) + " ₫";
+
+        const voucherInput = document.getElementById("appliedVoucher");
+        const discountInput = document.getElementById("discountAmount");
+        if(voucherInput) voucherInput.value = code;
+        if(discountInput) discountInput.value = currentDiscount;
+
+        if (document.getElementById("paymentMethod")?.value === "BANK") {
+            updateQRCode();
+        }
+    }
+
+    function updateQRCode() {
+        const finalAmount = originalSubtotal + shippingFee - currentDiscount;
+        const memo = "THANH TOAN DON HANG " + userId;
+
+        const qrAmt = document.getElementById("qrAmountDisplay");
+        const qrMem = document.getElementById("qrMemoDisplay");
+        const qrImg = document.getElementById("qrImg");
+
+        if (qrAmt) qrAmt.innerText = formatter.format(finalAmount) + " ₫";
+        if (qrMem) qrMem.innerText = memo;
+
+        const qrUrl = "https://img.vietqr.io/image/" + MY_BANK.BANK_ID + "-" + MY_BANK.ACCOUNT_NO + "-compact.png?amount=" + finalAmount + "&addInfo=" + encodeURIComponent(memo);
+        if (qrImg) qrImg.src = qrUrl;
+    }
+
+    // ==========================================================
+    // 3. HIỆU ỨNG HOVER & KHỞI TẠO
+    // ==========================================================
+    document.addEventListener('mouseover', function (e) {
+        const card = e.target.closest('.sale-card, .ad-card, .related-item');
+        if (card) {
+            card.style.transform = "translateY(-8px)";
+            card.style.boxShadow = "0 10px 20px rgba(0,0,0,0.2)";
+        }
+    });
+
+    document.addEventListener('mouseout', function (e) {
+        const card = e.target.closest('.sale-card, .ad-card, .related-item');
+        if (card) {
+            card.style.transform = "translateY(0)";
+            card.style.boxShadow = "0 2px 6px rgba(0,0,0,0.1)";
+        }
+    });
+
+    window.onload = function() {
+        togglePaymentDisplay();
+    };
+</script>
+</body>
+</html>
